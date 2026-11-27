@@ -1,0 +1,3 @@
+# Preserve the original explicit-invocation policy in Codex.
+policy:
+  allow_implicit_invocation: false

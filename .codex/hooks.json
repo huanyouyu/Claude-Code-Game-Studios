@@ -1,0 +1,83 @@
+{
+  "description": "Codex adapter reusing unchanged .claude resources. Review and trust these hooks in Codex before use.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|PowerShell|exec_command|shell|shell_command|apply_patch|Write|Edit|Read)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B -c \"import pathlib,runpy,subprocess; p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())/'.codex/hooks/dispatch.py'; runpy.run_path(str(p),run_name='__main__')\"",
+            "commandWindows": "python -B -c \"import pathlib,runpy,subprocess; p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())/'.codex/hooks/dispatch.py'; runpy.run_path(str(p),run_name='__main__')\"",
+            "timeout": 45
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(apply_patch|Write|Edit)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B -c \"import pathlib,runpy,subprocess; p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())/'.codex/hooks/dispatch.py'; runpy.run_path(str(p),run_name='__main__')\"",
+            "commandWindows": "python -B -c \"import pathlib,runpy,subprocess; p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())/'.codex/hooks/dispatch.py'; runpy.run_path(str(p),run_name='__main__')\"",
+            "timeout": 45
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B -c \"import pathlib,runpy,subprocess; p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())/'.codex/hooks/dispatch.py'; runpy.run_path(str(p),run_name='__main__')\"",
+            "commandWindows": "python -B -c \"import pathlib,runpy,subprocess; p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())/'.codex/hooks/dispatch.py'; runpy.run_path(str(p),run_name='__main__')\"",
+            "timeout": 45
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B -c \"import pathlib,runpy,subprocess; p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())/'.codex/hooks/dispatch.py'; runpy.run_path(str(p),run_name='__main__')\"",
+            "commandWindows": "python -B -c \"import pathlib,runpy,subprocess; p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())/'.codex/hooks/dispatch.py'; runpy.run_path(str(p),run_name='__main__')\"",
+            "timeout": 45
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B -c \"import pathlib,runpy,subprocess; p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())/'.codex/hooks/dispatch.py'; runpy.run_path(str(p),run_name='__main__')\"",
+            "commandWindows": "python -B -c \"import pathlib,runpy,subprocess; p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())/'.codex/hooks/dispatch.py'; runpy.run_path(str(p),run_name='__main__')\"",
+            "timeout": 45
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B -c \"import pathlib,runpy,subprocess; p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())/'.codex/hooks/dispatch.py'; runpy.run_path(str(p),run_name='__main__')\"",
+            "commandWindows": "python -B -c \"import pathlib,runpy,subprocess; p=pathlib.Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())/'.codex/hooks/dispatch.py'; runpy.run_path(str(p),run_name='__main__')\"",
+            "timeout": 45
+          }
+        ]
+      }
+    ]
+  }
+}
